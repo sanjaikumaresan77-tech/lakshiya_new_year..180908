@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A New Year Letter for Lakshiya 🤍</title>
+
+<title>Happy New Year Lakshiya 🤍</title>
 
 <style>
 * {
@@ -14,15 +15,19 @@
 
 body {
     min-height: 100vh;
-    font-family: Georgia, serif;
-    background: radial-gradient(circle at top, #263c78, #10152f 55%, #050817);
+    background: radial-gradient(
+        circle at top,
+        #263c78,
+        #11152e 55%,
+        #030610
+    );
     color: white;
+    font-family: Georgia, serif;
     overflow-x: hidden;
     padding: 35px 15px;
 }
 
-/* Galaxy stars */
-.stars {
+#galaxy {
     position: fixed;
     inset: 0;
     pointer-events: none;
@@ -40,11 +45,32 @@ body {
 }
 
 @keyframes twinkle {
-    from { opacity: 0.2; transform: scale(0.7); }
+    from { opacity: .2; transform: scale(.7); }
     to { opacity: 1; transform: scale(1.5); }
 }
 
-/* Main content */
+.shooting {
+    position: absolute;
+    width: 100px;
+    height: 2px;
+    background: linear-gradient(90deg, white, transparent);
+    animation: shoot 4s linear infinite;
+    opacity: 0;
+}
+
+@keyframes shoot {
+    0% {
+        transform: translate(0, 0) rotate(-30deg);
+        opacity: 0;
+    }
+    10% { opacity: 1; }
+    30% {
+        transform: translate(-250px, 180px) rotate(-30deg);
+        opacity: 0;
+    }
+    100% { opacity: 0; }
+}
+
 .container {
     position: relative;
     z-index: 1;
@@ -54,20 +80,52 @@ body {
 }
 
 h1 {
-    font-size: clamp(30px, 6vw, 52px);
-    margin-bottom: 12px;
-    line-height: 1.2;
+    font-size: clamp(30px, 6vw, 50px);
+    line-height: 1.3;
+    margin-bottom: 10px;
 }
 
 h1 span {
-    color: #ffd76a;
+    color: #ffdc7d;
 }
 
 .subtitle {
     color: #d4d9ed;
-    margin-bottom: 30px;
     font-family: Arial, sans-serif;
-    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+/* Photo frame */
+.photo-frame {
+    width: min(280px, 85%);
+    margin: 0 auto 35px;
+    padding: 12px 12px 30px;
+    background: #fffdf5;
+    border-radius: 5px;
+    transform: rotate(-3deg);
+    box-shadow:
+        0 0 20px #a5b9ff,
+        0 0 50px rgba(143, 159, 255, .5);
+    transition: transform .4s;
+}
+
+.photo-frame:hover {
+    transform: rotate(0deg) scale(1.04);
+}
+
+.photo-frame img {
+    width: 100%;
+    display: block;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    filter: grayscale(100%);
+}
+
+.photo-caption {
+    color: #465071;
+    padding-top: 13px;
+    font-size: 17px;
+    font-style: italic;
 }
 
 /* Letter */
@@ -78,14 +136,13 @@ h1 span {
     border-radius: 20px;
     text-align: left;
     line-height: 1.9;
-    box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+    box-shadow: 0 15px 50px #0005;
     transform: rotate(-1deg);
 }
 
 .letter h2 {
-    font-size: 23px;
-    margin-bottom: 20px;
     color: #46577e;
+    margin-bottom: 20px;
 }
 
 .letter p {
@@ -100,10 +157,10 @@ h1 span {
     font-size: 17px;
 }
 
-/* Wish button */
+/* Button */
 button {
-    margin-top: 35px;
-    padding: 15px 30px;
+    margin-top: 32px;
+    padding: 15px 28px;
     border: none;
     border-radius: 30px;
     background: linear-gradient(135deg, #ffe18b, #eebc42);
@@ -111,20 +168,20 @@ button {
     font-size: 15px;
     font-weight: bold;
     cursor: pointer;
-    box-shadow: 0 5px 20px rgba(255, 207, 85, 0.3);
-    transition: transform 0.3s;
+    box-shadow: 0 5px 20px #ffcf5555;
 }
 
 button:hover {
-    transform: scale(1.06);
+    transform: scale(1.05);
 }
 
 #wish {
     display: none;
-    margin: 25px auto 0;
+    max-width: 550px;
+    margin: 25px auto;
     color: #ffe6a0;
     font-size: 19px;
-    line-height: 1.7;
+    line-height: 1.8;
     animation: appear 1s ease;
 }
 
@@ -134,31 +191,47 @@ button:hover {
 }
 
 .footer {
-    margin-top: 28px;
+    margin-top: 25px;
     color: #f6df9f;
-    font-size: 16px;
+    line-height: 1.7;
 }
 
 @media(max-width: 500px) {
-    body { padding: 30px 15px; }
-    .letter { padding: 25px 20px; }
-    .letter p { font-size: 15px; }
+    .letter {
+        padding: 25px 20px;
+    }
+    .letter p {
+        font-size: 15px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<div class="stars" id="stars"></div>
+<div id="galaxy"></div>
 
 <div class="container">
 
-    <h1>Happy New Year, <span>Lakshiya</span> 🤍✨</h1>
+    <h1>
+        Happy New Year,
+        <span>Lakshiya</span> 🤍✨
+    </h1>
 
     <p class="subtitle">
         A little letter for someone special.
     </p>
 
+    <!-- PHOTO -->
+    <div class="photo-frame">
+        <img src="lakshiya.jpg"
+             alt="Lakshiya's photo">
+        <div class="photo-caption">
+            A beautiful memory 🤍
+        </div>
+    </div>
+
+    <!-- LETTER -->
     <div class="letter">
 
         <h2>Dear Lakshiya 🤍,</h2>
@@ -200,7 +273,9 @@ button:hover {
     <div id="wish">
         May this year bring you endless happiness,
         beautiful memories and countless reasons to smile. 🤍
+
         <br><br>
+
         No matter where life takes us,
         may our bond always stay special. 🫶🏻
     </div>
@@ -213,10 +288,10 @@ button:hover {
 
 <script>
 
-// Generate galaxy stars
-const stars = document.getElementById("stars");
+// Create 120 glowing stars
+const galaxy = document.getElementById("galaxy");
 
-for (let i = 0; i < 100; i++) {
+for (let i = 0; i < 120; i++) {
     const star = document.createElement("div");
     star.className = "star";
 
@@ -226,13 +301,24 @@ for (let i = 0; i < 100; i++) {
     star.style.animationDuration =
         (1 + Math.random() * 3) + "s";
 
-    stars.appendChild(star);
+    galaxy.appendChild(star);
 }
 
-// Interactive wish button
+// Shooting stars
+for (let i = 0; i < 3; i++) {
+    const shooting = document.createElement("div");
+    shooting.className = "shooting";
+
+    shooting.style.left = (60 + Math.random() * 35) + "%";
+    shooting.style.top = (Math.random() * 40) + "%";
+    shooting.style.animationDelay = (i * 3) + "s";
+
+    galaxy.appendChild(shooting);
+}
+
+// Reveal hidden wish
 function showWish() {
     const wish = document.getElementById("wish");
-
     wish.style.display = "block";
 }
 
