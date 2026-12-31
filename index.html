@@ -3,65 +3,240 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A New Year Letter for Lakshiya ✨</title>
+<title>A New Year Letter for Lakshiya 🤍</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;font-family:Georgia,serif;color:#f8f3ff;background:radial-gradient(ellipse at 75% 25%,#34315d 0%,#171936 42%,#090d24 100%);overflow-x:hidden}
-#stars{position:fixed;inset:0;pointer-events:none;overflow:hidden}
-.star{position:absolute;background:#fff;border-radius:50%;box-shadow:0 0 9px 2px #d9d5ff;animation:twinkle 2.5s infinite alternate}
-@keyframes twinkle{from{opacity:.2;transform:scale(.7)}to{opacity:1;transform:scale(1.3)}}
-.wrap{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:35px 18px}
-.eyebrow{font-family:Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;font-size:11px;color:#c7c2ee}
-h1{font-weight:normal;text-align:center;font-size:clamp(34px,7vw,60px);margin:16px 0 8px}
-h1 span{color:#ffd36c}
-.sub{text-align:center;color:#d1cde8;font-family:Arial,sans-serif;font-size:14px;margin:0 0 28px}
-.card{width:min(680px,100%);background:linear-gradient(145deg,#fffdfd,#f4efff);color:#323052;border-radius:22px;padding:clamp(22px,5vw,42px);box-shadow:0 20px 70px #0008;position:relative}
-.card:before{content:"✧";position:absolute;right:25px;top:12px;font-size:45px;color:#d8c7f5}
-.to{font-style:italic;font-size:25px;color:#8776b8;margin:0 0 22px}
-.letter{font-size:18px;line-height:1.8;min-height:155px;white-space:pre-wrap;color:#4c496c}
-.signature{text-align:right;font-style:italic;font-size:21px;color:#7765a6;margin-top:22px}
-button{border:0;border-radius:30px;padding:15px 25px;background:#f6c95e;color:#28264a;font-size:16px;cursor:pointer;box-shadow:0 6px 0 #a98535;font-weight:bold}
-button:hover{filter:brightness(1.06);transform:translateY(-1px)}
-.actions{display:flex;justify-content:center;margin-top:25px}
-.footer{margin-top:28px;color:#b9b4d8;font:12px Arial,sans-serif;text-align:center}
-#surprise{display:none;text-align:center;margin-top:22px;color:#ffe5a1;font-size:22px;animation:appear 1s ease}
-@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:480px){.letter{font-size:16px}.card{border-radius:18px}}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    background: radial-gradient(circle at top, #263c78, #10152f 55%, #050817);
+    color: white;
+    overflow-x: hidden;
+    padding: 35px 15px;
+}
+
+/* Galaxy stars */
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 10px white;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.2; transform: scale(0.7); }
+    to { opacity: 1; transform: scale(1.5); }
+}
+
+/* Main content */
+.container {
+    position: relative;
+    z-index: 1;
+    max-width: 750px;
+    margin: auto;
+    text-align: center;
+}
+
+h1 {
+    font-size: clamp(30px, 6vw, 52px);
+    margin-bottom: 12px;
+    line-height: 1.2;
+}
+
+h1 span {
+    color: #ffd76a;
+}
+
+.subtitle {
+    color: #d4d9ed;
+    margin-bottom: 30px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+/* Letter */
+.letter {
+    background: #fffdf5;
+    color: #39405b;
+    padding: 35px;
+    border-radius: 20px;
+    text-align: left;
+    line-height: 1.9;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+    transform: rotate(-1deg);
+}
+
+.letter h2 {
+    font-size: 23px;
+    margin-bottom: 20px;
+    color: #46577e;
+}
+
+.letter p {
+    margin-bottom: 18px;
+    font-size: 16px;
+}
+
+.signature {
+    text-align: right;
+    font-style: italic;
+    color: #59658c;
+    font-size: 17px;
+}
+
+/* Wish button */
+button {
+    margin-top: 35px;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #ffe18b, #eebc42);
+    color: #49370c;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(255, 207, 85, 0.3);
+    transition: transform 0.3s;
+}
+
+button:hover {
+    transform: scale(1.06);
+}
+
+#wish {
+    display: none;
+    margin: 25px auto 0;
+    color: #ffe6a0;
+    font-size: 19px;
+    line-height: 1.7;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.footer {
+    margin-top: 28px;
+    color: #f6df9f;
+    font-size: 16px;
+}
+
+@media(max-width: 500px) {
+    body { padding: 30px 15px; }
+    .letter { padding: 25px 20px; }
+    .letter p { font-size: 15px; }
+}
 </style>
 </head>
+
 <body>
-<div id="stars"></div>
-<main class="wrap">
-<div class="eyebrow">A little note beneath the stars</div>
-<h1>Happy New Year, <span>Lakshiya</span> ✨</h1>
-<p class="sub">A small letter for someone who makes life brighter.</p>
-<section class="card">
-<p class="to">Dear Lakshiya ✨,</p>
-<div class="letter">Some people make ordinary days feel special, and you're one of them.
 
-Thank you for the laughs, the memories, and all the little moments. I hope this new year brings you peaceful days, exciting opportunities, genuine happiness, and countless reasons to smile.
+<div class="stars" id="stars"></div>
 
-No matter how busy life gets, I hope you never forget how appreciated you are. Keep shining, keep being yourself, and may this year be kind to you.
+<div class="container">
 
-Wishing you a beautiful year ahead. Happy New Year! 🤍</div>
-<div class="signature">— Sanjai</div>
-</section>
-<div class="actions"><button id="reveal">Open your little surprise ✨</button></div>
-<div id="surprise">May your year sparkle as brightly as these stars. 🌟</div>
-<div class="footer">Made with care • New year, new memories</div>
-</main>
+    <h1>Happy New Year, <span>Lakshiya</span> 🤍✨</h1>
+
+    <p class="subtitle">
+        A little letter for someone special.
+    </p>
+
+    <div class="letter">
+
+        <h2>Dear Lakshiya 🤍,</h2>
+
+        <p>
+        Happy New Year, Lakshiya! 🤍✨
+        </p>
+
+        <p>
+        I don't know what this year has planned for us,
+        but I really hope our bond stays the same forever.
+        Thank you for being a part of my life and for all
+        the little memories we've made.
+        </p>
+
+        <p>
+        No matter how busy life gets or how much things
+        change, I hope we never become strangers.
+        You deserve all the happiness in the world.
+        Stay the same, keep smiling and achieve everything
+        you've ever wished for. 🤍
+        </p>
+
+        <p>
+        Once again, Happy New Yearrr! 🫶🏻✨
+        </p>
+
+        <div class="signature">
+            With lots of love,<br>
+            Sanjai.k 😎
+        </div>
+
+    </div>
+
+    <button onclick="showWish()">
+        A little wish just for you ✨
+    </button>
+
+    <div id="wish">
+        May this year bring you endless happiness,
+        beautiful memories and countless reasons to smile. 🤍
+        <br><br>
+        No matter where life takes us,
+        may our bond always stay special. 🫶🏻
+    </div>
+
+    <div class="footer">
+        May your year sparkle as brightly as these stars. ✨
+    </div>
+
+</div>
+
 <script>
-const sky=document.getElementById('stars');
-for(let i=0;i<95;i++){
- const s=document.createElement('i');s.className='star';
- const size=Math.random()*2.5+1;s.style.width=size+'px';s.style.height=size+'px';
- s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';
- s.style.animationDelay=(Math.random()*3)+'s';sky.appendChild(s);
+
+// Generate galaxy stars
+const stars = document.getElementById("stars");
+
+for (let i = 0; i < 100; i++) {
+    const star = document.createElement("div");
+    star.className = "star";
+
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.animationDelay = Math.random() * 3 + "s";
+    star.style.animationDuration =
+        (1 + Math.random() * 3) + "s";
+
+    stars.appendChild(star);
 }
-document.getElementById('reveal').addEventListener('click',()=>{
- document.getElementById('surprise').style.display='block';
- document.getElementById('reveal').textContent='A little wish just for you 🤍';
-});
+
+// Interactive wish button
+function showWish() {
+    const wish = document.getElementById("wish");
+
+    wish.style.display = "block";
+}
+
 </script>
+
 </body>
 </html>
